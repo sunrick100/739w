@@ -6,38 +6,47 @@
 <title>739W 信号汇总</title>
 <style>
   :root{
-    --bg:#0b0e11; --panel:#151a21; --line:#242c37;
+    --bg:#0b0e11; --panel:#151a21; --panel2:#11161d; --line:#242c37;
     --txt:#e6edf3; --dim:#8b98a5; --dim2:#5d6b7a;
     --up:#22c55e; --down:#ef4444; --block:#f59e0b; --support:#8b5cf6;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--txt);
-    font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif}
-  header{position:sticky;top:0;z-index:20;background:rgba(11,14,17,.94);
-    backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding:13px 18px 11px}
-  .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  h1{font-size:16px;margin:0;font-weight:600;letter-spacing:.3px}
-  .stats{display:flex;gap:16px;margin-left:auto;color:var(--dim);font-size:12.5px;flex-wrap:wrap}
-  .stats b{color:var(--txt);font-weight:600}
-  .tools{display:flex;gap:9px;margin-top:9px;align-items:center;flex-wrap:wrap}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--txt);display:flex;overflow:hidden;
+    font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif}
+  /* 左侧三级导航 */
+  aside{width:214px;flex:0 0 214px;height:100vh;overflow-y:auto;background:var(--panel2);
+    border-right:1px solid var(--line);padding:10px 0 40px}
+  .brand{padding:6px 14px 12px;font-weight:600;font-size:14px;letter-spacing:.3px;border-bottom:1px solid var(--line);margin-bottom:8px}
+  .brand small{display:block;color:var(--dim2);font-weight:400;font-size:11px;margin-top:3px}
+  .node{cursor:pointer;user-select:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .node:hover{background:#1a212a}
+  .m{padding:7px 14px;font-size:12.5px;color:var(--dim);letter-spacing:.5px;display:flex;align-items:center;gap:6px}
+  .m .cnt{margin-left:auto;color:var(--dim2);font-size:11px}
+  .m.open{color:#93c5fd}
+  .m .arw{display:inline-block;width:10px;font-size:9px;transition:transform .15s}
+  .m.open .arw{transform:rotate(90deg)}
+  .d{padding:5px 14px 5px 28px;font-size:12.5px;color:var(--dim);display:flex;gap:6px}
+  .d .cnt{margin-left:auto;color:var(--dim2);font-size:11px}
+  .d.open{color:var(--txt)}
+  .h{padding:4px 14px 4px 44px;font-size:12px;color:var(--dim2);display:flex;gap:6px;font-variant-numeric:tabular-nums}
+  .h .cnt{margin-left:auto;font-size:10.5px}
+  .h:hover{color:var(--txt)}
+  .h.on{background:#1d2a3a;color:#bfdbfe;border-right:2px solid #3b82f6}
+  .d.on{background:#161e28;color:#e6edf3}
+  /* 右侧内容 */
+  main{flex:1;height:100vh;overflow-y:auto;padding:0 0 80px}
+  .topbar{position:sticky;top:0;z-index:10;background:rgba(11,14,17,.94);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);padding:11px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .title{font-size:14px;font-weight:600;letter-spacing:.3px}
+  .title small{color:var(--dim2);font-weight:400;margin-left:7px;font-size:12px}
   input[type=search]{background:var(--panel);border:1px solid var(--line);color:var(--txt);
-    padding:7px 12px;border-radius:7px;font-size:13px;width:190px;outline:none}
-  input[type=search]:focus{border-color:#3b82f6}
+    padding:6px 11px;border-radius:7px;font-size:12.5px;width:160px;outline:none}
   select{background:var(--panel);border:1px solid var(--line);color:var(--txt);
-    padding:7px 10px;border-radius:7px;font-size:13px;outline:none}
-  .days{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;flex:1 1 100%}
-  .chip{background:var(--panel);border:1px solid var(--line);color:var(--dim);
-    padding:5px 11px;border-radius:999px;font-size:12px;cursor:pointer;white-space:nowrap;user-select:none}
-  .chip:hover{color:var(--txt);border-color:#3b4a5c}
-  .chip.on{background:#1d2a3a;border-color:#3b82f6;color:#93c5fd}
-  .chip small{color:var(--dim2);margin-left:5px}
-  main{padding:16px 18px 90px;max-width:1000px;margin:0 auto}
-  .hour{margin:14px 0 18px}
-  .htime{font-size:12.5px;color:var(--dim2);margin:0 0 7px 2px;font-variant-numeric:tabular-nums}
-  .msgs{display:grid;gap:8px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
-  .card:hover{border-color:#2f3a47}
-  .chead{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+    padding:6px 9px;border-radius:7px;font-size:12.5px;outline:none}
+  .body{padding:14px 18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:8px}
+  .chead{display:flex;align-items:center;gap:9px;margin-bottom:5px}
   .sym{font-weight:600;letter-spacing:.4px;font-size:13.5px}
   .badge{font-size:10.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--dim2)}
   .badge.ok{color:#4ade80;border-color:#1e4a2e;background:#0f2117}
@@ -45,43 +54,50 @@
   .l{font-size:13.5px;white-space:pre-wrap;word-break:break-word}
   .l.up{color:#4ade80}.l.down{color:#f87171}.l.block{color:#fbbf24}.l.support{color:#a78bfa}
   .l.plain{color:var(--txt)}
-  .shot{display:block;margin-top:9px;width:100%;max-height:460px;object-fit:contain;
+  .shot{display:block;margin-top:8px;width:100%;max-height:440px;object-fit:contain;
     border-radius:7px;border:1px solid var(--line);background:#0e1319;cursor:zoom-in}
-  .empty{color:var(--dim2);text-align:center;padding:70px 0;font-size:13px}
-  #modal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;z-index:50;
-    align-items:center;justify-content:center;padding:28px;cursor:zoom-out}
+  .hourhd{font-size:12px;color:var(--dim2);margin:14px 0 7px;font-variant-numeric:tabular-nums}
+  .empty{color:var(--dim2);text-align:center;padding:60px 0;font-size:13px}
+  #modal{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;z-index:50;
+    align-items:center;justify-content:center;padding:26px;cursor:zoom-out}
   #modal.on{display:flex}
   #modal img{max-width:100%;max-height:100%;border-radius:8px}
-  .load{color:var(--dim2);text-align:center;padding:60px 0;font-size:13px}
+  .menubtn{display:none;background:var(--panel);border:1px solid var(--line);color:var(--txt);
+    border-radius:7px;padding:6px 10px;font-size:13px;cursor:pointer}
+  @media(max-width:720px){
+    aside{position:fixed;left:0;top:0;z-index:40;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.6)}
+    aside.show{transform:translateX(0)}
+    .menubtn{display:inline-block}
+    .body{padding:12px}
+  }
 </style>
 </head>
 <body>
-<header>
-  <div class="row">
-    <h1>739W 信号汇总</h1>
-    <div class="stats" id="stats"></div>
-  </div>
-  <div class="tools">
-    <div class="days" id="days"></div>
+<aside id="side">
+  <div class="brand">739W 信号汇总<small id="sum"></small></div>
+  <div id="tree"></div>
+</aside>
+<main>
+  <div class="topbar">
+    <button class="menubtn" onclick="document.getElementById('side').classList.toggle('show')">☰</button>
+    <div class="title" id="title">加载中…</div>
     <input id="q" type="search" placeholder="搜索币种…">
     <select id="kind">
-      <option value="">全部类型</option>
+      <option value="">全部</option>
       <option value="up">上涨</option>
       <option value="down">下跌</option>
       <option value="block">受阻/受撑</option>
       <option value="support">回踩/反弹</option>
     </select>
-    <span class="chip" id="hint" style="cursor:default"></span>
   </div>
-</header>
-<main id="list"><div class="load">加载中…</div></main>
+  <div class="body" id="list"><div class="empty">加载中…</div></div>
+</main>
 <div id="modal"><img id="modalimg" alt=""></div>
 <script>
-// 图片前缀：本地预览为空（相对路径），部署到 Cloudinary 后由构建脚本填入
 var IMG_BASE = "https://res.cloudinary.com/f0wpsiwl/image/upload";
 var INDEX = [];
-var CUR = '';
 var CACHE = {};
+var CUR = { month:'', date:'', hour:'' };
 
 function cls(l){
   if (l.indexOf('🟢') === 0) return 'up';
@@ -90,104 +106,154 @@ function cls(l){
   if (l.indexOf('🟣') === 0) return 'support';
   return 'plain';
 }
-function kindsOf(lines){
-  return lines.slice(1).map(cls);
-}
 function esc(s){
   return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; });
 }
-
-function renderDays(){
-  var box = document.getElementById('days');
-  box.innerHTML = '';
-  INDEX.forEach(function(d){
-    var a = document.createElement('span');
-    a.className = 'chip' + (d.date === CUR ? ' on' : '');
-    a.innerHTML = esc(d.date.slice(5)) + '<small>' + d.count + '</small>';
-    a.onclick = function(){ loadDay(d.date); };
-    box.appendChild(a);
-  });
-}
-
-function renderStats(){
-  var total = 0, hours = {}, syms = {}, days = INDEX.length;
-  INDEX.forEach(function(d){ total += d.count; });
-  document.getElementById('stats').innerHTML =
-    '<span>消息 <b>' + total + '</b></span>' +
-    '<span>天数 <b>' + days + '</b></span>' +
-    (INDEX.length ? '<span>' + INDEX[INDEX.length-1].date.slice(5) + ' → ' + INDEX[0].date.slice(5) + '</span>' : '');
-}
-
-function renderList(){
-  var rows = (CACHE[CUR] || []);
-  var q = document.getElementById('q').value.trim().toUpperCase();
-  var k = document.getElementById('kind').value;
-  rows = rows.filter(function(r){
-    if (q && r.short.indexOf(q) < 0) return false;
-    if (k && kindsOf(r.lines).indexOf(k) < 0) return false;
-    return true;
-  });
-  var list = document.getElementById('list');
-  if (!rows.length){ list.innerHTML = '<div class="empty">没有匹配的记录</div>'; return; }
-
-  var byHour = {};
-  rows.forEach(function(r){
-    var h = r.kline.slice(11);
-    if (!byHour[h]) byHour[h] = [];
-    byHour[h].push(r);
-  });
-  var times = Object.keys(byHour).sort().reverse();
-  var html = '';
-  times.forEach(function(h){
-    html += '<div class="hour"><div class="htime">' + esc(h) + '</div><div class="msgs">';
-    byHour[h].forEach(function(r){
-      html += '<div class="card"><div class="chead"><span class="sym">' + esc(r.short) + '</span>';
-      html += '<span class="badge ' + (r.status === 'accepted' ? 'ok' : (r.status === 'unknown' ? '' : 'bad')) + '">';
-      html += (r.status === 'accepted' ? '已送达' : (r.status === 'unknown' ? '无记录' : '未送达')) + '</span></div>';
-      r.lines.slice(1).forEach(function(l){
-        html += '<div class="l ' + cls(l) + '">' + esc(l) + '</div>';
-      });
-      if (r.shot){
-        html += '<img class="shot" loading="lazy" src="' + (IMG_BASE ? IMG_BASE + '/' : '') + 'shots/' + r.shot.replace(/^\//, '') + '" alt="' + esc(r.short) + '" onclick="zoom(this.src)">';
-      }
-      html += '</div>';
-    });
-    html += '</div></div>';
-  });
-  list.innerHTML = html;
-  document.getElementById('hint').textContent = rows.length + ' 条';
-}
-
 function zoom(src){
   document.getElementById('modalimg').src = src;
   document.getElementById('modal').classList.add('on');
 }
 
-function loadDay(date){
-  CUR = date;
-  renderDays();
-  if (CACHE[date]) { renderList(); return; }
-  document.getElementById('list').innerHTML = '<div class="load">加载 ' + esc(date) + ' …</div>';
+// 左侧树：月 → 日 → 小时
+function buildTree(){
+  var tree = document.getElementById('tree');
+  var html = '';
+  INDEX.forEach(function(M, mi){
+    var mOpen = mi === 0;
+    html += '<div class="node m' + (mOpen ? ' open' : '') + '" data-m="' + mi + '">' +
+            '<span class="arw">▶</span>' + M.month.replace('-', '.') +
+            '<span class="cnt">' + M.count + '</span></div>';
+    html += '<div class="mbody" data-mb="' + mi + '" style="display:' + (mOpen ? 'block' : 'none') + '">';
+    M.days.forEach(function(D, di){
+      var dOpen = mi === 0 && di === 0;
+      html += '<div class="node d' + (dOpen ? ' open' : '') + '" data-m="' + mi + '" data-d="' + di + '">' +
+              D.date.slice(5).replace('-', '.') +
+              '<span class="cnt">' + D.count + '</span></div>';
+      html += '<div class="dbody" data-db="' + mi + '-' + di + '" style="display:' + (dOpen ? 'block' : 'none') + '">';
+      D.hours.forEach(function(H){
+        var on = dOpen && CUR.date === D.date && CUR.hour === H.h;
+        html += '<div class="node h' + (on ? ' on' : '') + '" data-m="' + mi + '" data-d="' + di + '" data-h="' + H.h + '">' +
+                H.h + '<span class="cnt">' + H.n + '</span></div>';
+      });
+      html += '</div>';
+    });
+    html += '</div>';
+  });
+  tree.innerHTML = html;
+
+  tree.querySelectorAll('.m').forEach(function(el){ el.onclick = function(){ toggleMonth(+el.dataset.m); }; });
+  tree.querySelectorAll('.d').forEach(function(el){ el.onclick = function(e){ e.stopPropagation(); selectDay(+el.dataset.m, +el.dataset.d); }; });
+  tree.querySelectorAll('.h').forEach(function(el){ el.onclick = function(e){ e.stopPropagation(); selectHour(+el.dataset.m, +el.dataset.d, el.dataset.h); }; });
+}
+
+function toggleMonth(mi){
+  var el = document.querySelector('.m[data-m="' + mi + '"]');
+  var body = document.querySelector('.mbody[data-mb="' + mi + '"]');
+  var open = el.classList.toggle('open');
+  body.style.display = open ? 'block' : 'none';
+}
+
+function selectHour(mi, di, hour){
+  var D = INDEX[mi].days[di];
+  CUR = { month: INDEX[mi].month, date: D.date, hour: hour };
+  refreshTreeHighlight();
+  loadDate(CUR.date, function(){ render(); });
+}
+
+function selectDay(mi, di){
+  var D = INDEX[mi].days[di];
+  CUR = { month: INDEX[mi].month, date: D.date, hour: '' };
+  refreshTreeHighlight();
+  loadDate(CUR.date, function(){ render(); });
+}
+
+function refreshTreeHighlight(){
+  document.querySelectorAll('.h').forEach(function(el){
+    var same = el.dataset.h === CUR.hour;
+    el.classList.toggle('on', same);
+  });
+  document.querySelectorAll('.d').forEach(function(el){
+    el.classList.remove('on');
+  });
+}
+
+function loadDate(date, cb){
+  if (CACHE[date]) { cb(); return; }
+  document.getElementById('list').innerHTML = '<div class="empty">加载中…</div>';
   fetch('data/' + date + '.json').then(function(r){ return r.json(); }).then(function(d){
     CACHE[date] = d;
-    renderList();
+    cb();
   }).catch(function(){
     document.getElementById('list').innerHTML = '<div class="empty">加载失败</div>';
   });
 }
 
+function render(){
+  var rows = CACHE[CUR.date] || [];
+  var q = document.getElementById('q').value.trim().toUpperCase();
+  var k = document.getElementById('kind').value;
+  if (CUR.hour) rows = rows.filter(function(r){ return r.kline.slice(11, 16) === CUR.hour; });
+  rows = rows.filter(function(r){
+    if (q && r.short.indexOf(q) < 0) return false;
+    if (k && r.lines.slice(1).map(cls).indexOf(k) < 0) return false;
+    return true;
+  });
+
+  document.getElementById('title').innerHTML = esc(CUR.date) +
+    (CUR.hour ? '<small>' + esc(CUR.hour) + '</small>' : '<small>全天</small>');
+
+  if (!rows.length){ document.getElementById('list').innerHTML = '<div class="empty">这一时段没有信号</div>'; return; }
+
+  var html = '';
+  if (CUR.hour) {
+    rows.forEach(function(r){ html += cardHtml(r); });
+  } else {
+    var byHour = {};
+    rows.forEach(function(r){
+      var h = r.kline.slice(11, 16);
+      (byHour[h] = byHour[h] || []).push(r);
+    });
+    Object.keys(byHour).sort().reverse().forEach(function(h){
+      html += '<div class="hourhd">' + esc(h) + '</div>';
+      byHour[h].forEach(function(r){ html += cardHtml(r); });
+    });
+  }
+  document.getElementById('list').innerHTML = html;
+}
+
+function cardHtml(r){
+  var s = '<div class="card"><div class="chead"><span class="sym">' + esc(r.short) + '</span>';
+  s += '<span class="badge ' + (r.status === 'accepted' ? 'ok' : (r.status === 'unknown' ? '' : 'bad')) + '">';
+  s += (r.status === 'accepted' ? '已送达' : (r.status === 'unknown' ? '无记录' : '未送达')) + '</span></div>';
+  r.lines.slice(1).forEach(function(l){
+    s += '<div class="l ' + cls(l) + '">' + esc(l) + '</div>';
+  });
+  if (r.shot){
+    var url = (IMG_BASE ? IMG_BASE + '/' : 'shots/') + r.shot.replace(/^\//, '');
+    s += '<img class="shot" loading="lazy" src="' + url + '" alt="' + esc(r.short) + '" onclick="zoom(this.src)">';
+  }
+  return s + '</div>';
+}
+
 fetch('data/index.json').then(function(r){ return r.json(); }).then(function(d){
   INDEX = d;
-  renderStats();
-  if (INDEX.length) loadDay(INDEX[0].date);
-  else document.getElementById('list').innerHTML = '<div class="empty">暂无数据</div>';
-  renderDays();
+  var total = INDEX.reduce(function(s, M){ return s + M.count; }, 0);
+  var days = INDEX.reduce(function(s, M){ return s + M.days.length; }, 0);
+  document.getElementById('sum').textContent = total + ' 条 · ' + days + ' 天 · ' + INDEX.length + ' 个月';
+
+  if (!INDEX.length){ document.getElementById('list').innerHTML = '<div class="empty">暂无数据</div>'; return; }
+
+  // 默认定位：最新月 → 最新日 → 最新小时
+  var M0 = INDEX[0], D0 = M0.days[0], H0 = D0.hours[0];
+  CUR = { month: M0.month, date: D0.date, hour: H0 ? H0.h : '' };
+  buildTree();
+  loadDate(CUR.date, function(){ render(); });
 }).catch(function(){
   document.getElementById('list').innerHTML = '<div class="empty">找不到 data/index.json</div>';
 });
 
-document.getElementById('q').addEventListener('input', renderList);
-document.getElementById('kind').addEventListener('change', renderList);
+document.getElementById('q').addEventListener('input', render);
+document.getElementById('kind').addEventListener('change', render);
 document.getElementById('modal').addEventListener('click', function(){ this.classList.remove('on'); });
 </script>
 </body>
